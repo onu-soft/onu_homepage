@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     setupMenu();
     setupLine();
-    setupMask();
     setupContact();
 
     // 모바일 메뉴 열고 닫기
@@ -35,16 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 예시 서류의 개인정보를 가리고 되돌린다
-    function setupMask() {
-        const button = document.querySelector('.mask-btn');
-        if (!button) return;
-        button.addEventListener('click', () => {
-            const on = document.querySelector('.paper-demo').classList.toggle('masked');
-            button.setAttribute('aria-pressed', on);
-        });
-    }
-
     function setupContact() {
         const form = document.querySelector('.brief');
         if (!form) return;
@@ -63,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 location.href = `mailto:${address}?subject=${subject}&body=${content}`;
             }
-            note.textContent = '메일 창이 안 뜨면 Gmail로 쓰기나 내용 복사를 눌러 주세요.';
+            note.textContent = '메일 창이 열리지 않으면 Gmail로 작성 또는 내용 복사를 이용해 주세요.';
         });
         form.querySelector('.link-btn[type="button"]').addEventListener('click', async () => {
             if (!form.reportValidity()) return;
@@ -71,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 await navigator.clipboard.writeText(text());
                 note.textContent = `복사했습니다. ${address}으로 보내 주세요.`;
             } catch {
-                note.textContent = `복사하지 못했습니다. ${address}으로 바로 보내 주세요.`;
+                note.textContent = `복사하지 못했습니다. ${address}으로 직접 보내 주세요.`;
             }
         });
     }
