@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     setupMenu();
-    setupLine();
+    setupScene();
+    setupHeader();
+    setupRecord();
     setupContact();
 
     // 모바일 메뉴 열고 닫기
@@ -22,16 +24,38 @@ document.addEventListener('DOMContentLoaded', () => {
         matchMedia('(min-width: 769px)').addEventListener('change', () => toggle(false));
     }
 
-    // 첫 화면의 분야 이름을 가리키면 선 그림의 그 부분이 짙어진다
-    function setupLine() {
-        document.querySelectorAll('.hero-line a[data-for]').forEach(link => {
-            const part = document.querySelector(`.line [data-part="${link.dataset.for}"]`);
-            const light = on => part.classList.toggle('on', on);
+    // 첫 화면의 분야 이름을 가리키면 그림에서 그 부분만 밝게 남는다
+    function setupScene() {
+        const city = document.querySelector('.city-wide');
+        document.querySelectorAll('.road a[data-for]').forEach(link => {
+            const part = city.querySelector(`[data-part="${link.dataset.for}"]`);
+            const light = on => { city.classList.toggle('picked', on); part.classList.toggle('on', on); };
             link.addEventListener('pointerenter', () => light(true));
             link.addEventListener('pointerleave', () => light(false));
             link.addEventListener('focus', () => light(true));
             link.addEventListener('blur', () => light(false));
         });
+    }
+
+    // 머리글은 보라색 첫 구역 위에 있는 동안 같은 색을 쓴다
+    function setupHeader() {
+        const top = document.querySelector('.hero, .lead.night');
+        if (!top) return;
+        new IntersectionObserver(([entry]) => document.body.classList.toggle('at-top', entry.isIntersecting),
+            { rootMargin: '-64px 0px 0px' }).observe(top);
+    }
+
+    // 일정표의 칸을 누르면 접혀 있던 상세 실적을 열고 그 줄로 간다
+    function setupRecord() {
+        const more = document.querySelector('.more');
+        if (!more) return;
+        const open = () => {
+            const row = /^#w\d+$/.test(location.hash) && document.querySelector(location.hash);
+            if (row) { more.open = true; row.scrollIntoView({ block: 'center' }); }
+        };
+        document.querySelectorAll('.chart a').forEach(link => link.addEventListener('click', () => { more.open = true; }));
+        addEventListener('hashchange', open);
+        open();
     }
 
     function setupContact() {
