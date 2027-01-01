@@ -143,13 +143,6 @@ h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
 .groups li { display: grid; grid-template-columns: 5fr 3fr 5fr 6em; gap: 2px 24px; align-items: baseline; padding: 12px 0; color: var(--steel); }
 .groups b { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
 .record time { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-.before { display: grid; grid-template-columns: 3fr 13fr; column-gap: 32px; margin-top: 40px; padding: 32px; background: var(--alu); }
-.before h3 { grid-row: span 2; }
-.before p { color: var(--steel); }
-.before ul { columns: 2; column-gap: 56px; margin-top: 16px; }
-.before li { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; padding: 9px 0; break-inside: avoid; font-size: 16px; color: var(--steel); }
-.before b { grid-column: 1; font-weight: 500; color: var(--ink); }
-.before time { grid-column: 2; grid-row: 1; }
 
 /* ====== 차량 ====== */
 .vehicle { background: var(--alu); }
@@ -252,14 +245,13 @@ figcaption { margin-top: 20px; font-size: 15px; color: var(--steel); }
     .hero-copy h1 { grid-row: auto; }
     .lead-product { padding-right: clamp(24px, 4vw, 56px); }
     .lead-product img { border-right: 1px solid var(--rule); border-radius: 10px; }
-    .groups > section, .before { grid-template-columns: 1fr; }
+    .groups > section { grid-template-columns: 1fr; }
     .groups ul { margin-top: 0; }
     .groups li { display: flex; flex-wrap: wrap; gap: 2px 14px; }
     .groups b { flex: 1 0 calc(100% - 7.5em); }
     .groups time { order: 1; width: 5.5em; margin-left: auto; }
     .groups li span { order: 2; }
     .groups .did { flex: 1; }
-    .before h3 { grid-row: auto; }
     .route { grid-template-columns: 1fr; gap: 44px; max-width: 520px; }
     .route li { padding: 18px 22px; }
     .route li + li::before { top: auto; bottom: calc(100% + 1px); right: auto; left: 32px; width: 20px; height: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 44'%3E%3Cpath d='M1 0V8H19V15H1V22H19V32H1V44' fill='none' stroke='%231C1B3A' stroke-width='2'/%3E%3C/svg%3E"); background-size: 20px 44px; }
@@ -282,9 +274,6 @@ figcaption { margin-top: 20px; font-size: 15px; color: var(--steel); }
     .hero-line ul { grid-template-columns: 1fr; gap: 14px; }
     .line path, .line .main-line, .line g .wheel { stroke-width: 1.5; }
     .line g path, .line g circle { stroke-width: 1; }
-
-    .before { margin-inline: calc(var(--gutter) * -1); padding: 28px var(--gutter); }
-    .before ul { columns: 1; }
     .products { grid-template-columns: 1fr; }
     .stores { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
     .stores .wide { grid-column: 1 / -1; }
