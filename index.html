@@ -171,8 +171,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
-    <meta name="theme-color" content="#F9F9FA">
-    <script src="theme.js"></script>
+    <meta name="theme-color" content="#F9F9FA" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1D1D22" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
@@ -204,7 +205,6 @@
                 <li><a href="#contact">문의</a></li>
             </ul>
         </nav>
-        <button class="theme-btn" type="button" aria-pressed="false">다크 모드</button>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴">
             <span></span>
         </button>

@@ -20,21 +20,26 @@
     --header: 64px;
     --side: max(clamp(20px, 4vw, 56px), calc((100vw - 1320px) / 2));
 }
-[data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #16161B;
-    --field: #16161B;
-    --soft: #202027;
-    --fg: #ECECF1;
-    --sub: #A9ACBA;
-    --line: #36373F;
-    --edge: #7C7F8E;
-    --accent: #B9ABEE;
-    --fill: #6F5BB8;
-    --fin: #6F5BB8;     --on-fin: #FFFFFF;
-    --telecom: #E4E4EB; --on-telecom: #1B1B22;
-    --corp: #3A3B46;    --on-corp: #ECECF1;
-    --dev: #A39CC6;     --on-dev: #1B1B22;
+/* 어두운 화면은 기기 설정을 따른다. 순검정과 흰 글자는 눈이 시려 바탕은 올리고 글자는 내린다(본문 11:1 안팎) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --bg: #1D1D22;
+        --field: #25252B;
+        --soft: #25252B;
+        --fg: #D6D6DD;
+        --sub: #A3A5B1;
+        --line: #3A3B44;
+        --edge: #7B7E8C;
+        --accent: #B0A4DC;
+        --fill: #5F5199;
+        --fin: #5A4D90;     --on-fin: #EFEDF7;
+        --telecom: #9EA1B2; --on-telecom: #1D1D22;
+        --corp: #363740;    --on-corp: #D6D6DD;
+        --dev: #857EA8;     --on-dev: #17171B;
+    }
+    /* 밝은 앱 화면이 어두운 바탕에서 튀지 않게 */
+    .goldhand img, .shots img { filter: brightness(.82); }
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -69,10 +74,6 @@ h3 { font-size: 18px; font-weight: 600; line-height: 1.5; letter-spacing: -0.02e
 #nav a { display: block; padding: 8px 0; font-size: 15px; }
 #nav a:hover, #nav [aria-current] { color: var(--accent); }
 #nav [aria-current] { font-weight: 600; }
-.theme-btn { min-height: 40px; font-size: 15px; color: var(--sub); }
-.theme-btn::before { content: ''; display: inline-block; width: 13px; height: 13px; margin-right: 7px; vertical-align: -1px; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
-.theme-btn[aria-pressed="true"]::before { background: currentColor; }
-.theme-btn:hover { color: var(--fg); }
 .menu-btn { display: none; }
 
 /* ====== 첫 화면: 은행, 휴대폰, 자동차가 한 선으로 이어진다 ====== */
